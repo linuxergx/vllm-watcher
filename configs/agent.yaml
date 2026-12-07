@@ -1,0 +1,31 @@
+scrape_interval: 10s
+http_timeout: 3s
+max_consecutive_failures: 5
+backoff_base: 2s
+local_buffer_path: ./data/buffer.jsonl
+local_buffer_max_rows: 10000
+timezone: Asia/Shanghai
+metric_aliases_path: configs/metric_aliases.yaml
+
+# 占位（agent 强制至少一个 target）；不可达，不会写入假服务
+targets:
+  - name: placeholder-offline
+    url: http://127.0.0.1:1/metrics
+    cluster_id: xinchuang-lab
+    instance_id: placeholder-offline
+    model_name: none
+
+hosts:
+  - name: node02-gpu
+    url: http://192.168.1.8:9400/metrics
+    kind: nvidia
+    cluster_id: xinchuang-lab
+    instance_id: k8s-node02-host
+    model_name: host-nvidia
+
+tdengine:
+  host: 127.0.0.1
+  port: 6041
+  user: root
+  password: taosdata
+  database: vllm_monitor

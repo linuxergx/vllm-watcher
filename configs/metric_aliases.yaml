@@ -1,0 +1,54 @@
+# 展示层规范名 → 可能的底层 Prometheus 指标名（按优先级）。
+# 不同基础镜像 / 不同 vLLM 版本把用过的名字都列上即可，一般只改本文件，不必重编二进制。
+# 采集端会入库所有 vllm:* ；此处只影响 TUI / 报表「认哪个名字」。
+
+ttft:
+  - vllm:ttft_seconds                          # 本项目 derive 归一化名
+  - vllm:time_to_first_token_seconds_avg
+  - vllm:time_to_first_token_seconds           # histogram 族（读时用 avg/桶）
+
+tpot:
+  - vllm:tpot_seconds
+  - vllm:time_per_output_token_seconds_avg
+  - vllm:time_per_output_token_seconds
+  - vllm:request_time_per_output_token_seconds # 较新 request-level TPOT
+  # - vllm:inter_token_latency_seconds         # 近似 TPOT，语义不完全等同，默认不启用
+
+e2e:
+  - vllm:e2e_latency_seconds
+  - vllm:e2e_request_latency_seconds_avg
+  - vllm:e2e_request_latency_seconds
+
+kv_cache:
+  - vllm:gpu_cache_usage_perc
+  - vllm:gpu_cache_usage_factor
+  - vllm:kv_cache_usage_perc                   # 若未来官方改名可直接加
+
+running:
+  - vllm:num_requests_running
+
+waiting:
+  - vllm:num_requests_waiting
+
+prompt_throughput:
+  - vllm:avg_prompt_throughput_tok_per_s
+  - vllm:avg_prompt_throughput_tok_s
+
+gen_throughput:
+  - vllm:avg_generation_throughput_tok_per_s
+
+prompt_tokens:
+  - vllm:prompt_tokens_total
+
+gen_tokens:
+  - vllm:generation_tokens_total
+
+ttft_bucket:
+  - vllm:time_to_first_token_seconds_bucket
+
+tpot_bucket:
+  - vllm:time_per_output_token_seconds_bucket
+  - vllm:request_time_per_output_token_seconds_bucket
+
+e2e_bucket:
+  - vllm:e2e_request_latency_seconds_bucket

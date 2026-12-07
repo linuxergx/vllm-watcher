@@ -1,0 +1,8 @@
+运维入口: bash scripts/vllmctl.sh help
+
+必带: bin/vllm-monitor-agent  bin/vllm-cli  configs/  sql/  scripts/vllmctl.sh
+选带: bin/vllm-gpu-exporter（整卡 util）
+指标别名: configs/metric_aliases.yaml（多版本 vLLM 只改此文件）
+文档: docs/DEPLOY.md
+
+启动: 改 configs/agent.yaml → bash scripts/vllmctl.sh start → bash scripts/vllmctl.sh dash

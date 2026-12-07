@@ -1,0 +1,43 @@
+# 单采集端同时监控多台机器（推荐起步方式）
+# 复制到 configs/agent.yaml 后按实际 URL 修改，再 start。
+#
+# instance_id 规则（写入 TDengine 的分区键）：
+#   - 不写 / auto → 默认用 URL 的 IP_端口，如 10.0.0.11_8000
+#   - identity: host_port_model → IP_端口_模型名（同机多模型）
+#   - 也可手工写 instance_id（须全局唯一）
+
+scrape_interval: 10s
+http_timeout: 3s
+max_consecutive_failures: 5
+backoff_base: 2s
+local_buffer_path: ./data/buffer.jsonl
+local_buffer_max_rows: 10000
+timezone: Asia/Shanghai
+metric_aliases_path: configs/metric_aliases.yaml
+
+targets:
+  - name: vllm-a
+    url: http://10.0.0.11:8000/metrics
+    cluster_id: lab
+    model_name: Model-A
+    # instance_id 省略 → 10.0.0.11_8000
+
+  - name: vllm-b
+    url: http://10.0.0.12:8000/metrics
+    cluster_id: lab
+    model_name: Model-B
+    # → 10.0.0.12_8000
+
+  # 同机另一端口 + 模型名进 ID
+  # - name: vllm-a-2
+  #   url: http://10.0.0.11:8001/metrics
+  #   cluster_id: lab
+  #   model_name: Model-C
+  #   identity: host_port_model
+
+tdengine:
+  host: 127.0.0.1
+  port: 6041
+  user: root
+  password: taosdata
+  database: vllm_monitor

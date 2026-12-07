@@ -1,0 +1,12 @@
+# Prevent accidental source or binary commits to the public release repo
+*.go
+go.mod
+go.sum
+cmd/
+internal/
+bin/
+dist/
+data/
+logs/
+*.tar.gz
+*.log
